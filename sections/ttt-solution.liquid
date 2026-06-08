@@ -1,0 +1,53 @@
+{%- comment -%} ROZWIĄZANIE — produkt jako odpowiedź na problem {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section" id="ttt-solution">
+  <div class="ttt-wrap">
+    <div class="ttt-split {% if section.settings.image_right %}ttt-split--rev{% endif %}">
+      <div class="ttt-stack ttt-reveal">
+        <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+        <p class="ttt-lead">{{ section.settings.text }}</p>
+        <ul class="ttt-stack-sm" style="list-style:none;padding:0;margin-top:.4rem">
+          {%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
+          {%- for p in points -%}
+            {%- assign clean = p | strip -%}
+            {%- if clean != blank -%}
+              <li class="ttt-inline" style="gap:.6rem;align-items:flex-start">
+                <span class="ttt-yes" aria-hidden="true">✓</span>
+                <span class="ttt-body" style="color:var(--ttt-ink)">{{ clean }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="ttt-product-shot ttt-reveal ttt-reveal--d1">
+        <span class="ttt-product-shot__glow" aria-hidden="true"></span>
+        {%- if section.settings.image != blank -%}
+          <img src="{{ section.settings.image | image_url: width: 1000 }}"
+               alt="{{ section.settings.image.alt | escape }}" width="1000" height="1000" loading="lazy">
+        {%- else -%}
+          <div class="ttt-ph" role="img" aria-label="Podgląd produktu">
+            <span class="ttt-ph__mark"><span class="x">✕</span> <span class="o">◯</span></span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Rozwiązanie",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Poznaj rozwiązanie" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Gra, która wciąga bez ekranu" },
+    { "type": "textarea", "id": "text", "label": "Opis",
+      "default": "Elektroniczne Kółko i Krzyżyk łączy klasykę z nowoczesnością. Mieści się w dłoni, gra wszędzie i rozwija logiczne myślenie — od pierwszych ruchów po zaawansowane strategie." },
+    { "type": "textarea", "id": "points", "label": "Punkty (każdy w nowej linii)",
+      "default": "Rozwija logikę i koncentrację (metoda Montessori)\nIdealne dla dzieci od 3 lat i dorosłych\nKieszonkowy rozmiar — gra w aucie, w podróży, wszędzie\nTrwała obudowa ABS, która przetrwa codzienne używanie" },
+    { "type": "image_picker", "id": "image", "label": "Zdjęcie produktu" },
+    { "type": "checkbox", "id": "image_right", "label": "Zdjęcie po prawej", "default": true }
+  ],
+  "presets": [{ "name": "KiK · Rozwiązanie" }]
+}
+{% endschema %}

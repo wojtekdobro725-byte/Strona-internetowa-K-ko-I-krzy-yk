@@ -1,0 +1,64 @@
+{%- comment -%} OPINIE — realistyczne recenzje klientów {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section" id="ttt-reviews">
+  <div class="ttt-wrap">
+    <div class="ttt-center ttt-stack ttt-reveal" style="max-width:42rem;margin-inline:auto">
+      <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+      <div class="ttt-inline" style="justify-content:center">
+        <span class="ttt-stars" style="font-size:1.3rem">★★★★★</span>
+        <span class="ttt-body" style="font-weight:600;color:var(--ttt-ink)">{{ section.settings.summary }}</span>
+      </div>
+    </div>
+    <div class="ttt-grid ttt-grid--3" style="margin-top:2.6rem">
+      {%- for block in section.blocks -%}
+        <figure class="ttt-card ttt-reveal" style="padding:1.6rem;margin:0" {{ block.shopify_attributes }}>
+          <div class="ttt-inline" style="justify-content:space-between">
+            <span class="ttt-stars">★★★★★</span>
+            {%- if block.settings.verified -%}
+              <span class="ttt-pill" style="font-size:.72rem;padding:.25rem .6rem">✓ Zakup potwierdzony</span>
+            {%- endif -%}
+          </div>
+          <blockquote class="ttt-body" style="color:var(--ttt-ink);margin:.9rem 0;font-size:1.02rem">"{{ block.settings.text }}"</blockquote>
+          <figcaption class="ttt-inline" style="gap:.7rem">
+            {%- if block.settings.avatar != blank -%}
+              <img src="{{ block.settings.avatar | image_url: width: 88 }}" alt="" width="44" height="44" style="border-radius:50%;width:44px;height:44px;object-fit:cover" loading="lazy">
+            {%- else -%}
+              <span class="ttt-ibadge" style="width:44px;height:44px;border-radius:50%;font-weight:800">{{ block.settings.name | slice: 0 }}</span>
+            {%- endif -%}
+            <span style="font-weight:700;color:var(--ttt-ink)">{{ block.settings.name }}<br>
+              <span class="ttt-body" style="font-size:.85rem;font-weight:400">{{ block.settings.role }}</span></span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Opinie",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Opinie klientów" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Kochają ją całe rodziny" },
+    { "type": "text", "id": "summary", "label": "Podsumowanie ocen", "default": "4.9/5 · ponad 500 recenzji" }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Recenzja", "settings": [
+      { "type": "textarea", "id": "text", "label": "Treść" },
+      { "type": "text", "id": "name", "label": "Imię", "default": "Anna K." },
+      { "type": "text", "id": "role", "label": "Podpis", "default": "Mama 6-latka" },
+      { "type": "image_picker", "id": "avatar", "label": "Zdjęcie (opcjonalnie)" },
+      { "type": "checkbox", "id": "verified", "label": "Zakup potwierdzony", "default": true }
+    ] }
+  ],
+  "presets": [{ "name": "KiK · Opinie", "blocks": [
+    { "type": "review", "settings": { "name": "Anna K.", "role": "Mama 6-latka", "text": "Syn odłożył tablet i sam prosi o granie! W końcu coś, co go wciąga i jeszcze uczy myśleć. Polecam każdemu rodzicowi." } },
+    { "type": "review", "settings": { "name": "Marek W.", "role": "Tata bliźniaków", "text": "Zabieramy ją wszędzie — auto, restauracja, dom babci. Mała, solidna, a dzieciaki potrafią grać godzinami." } },
+    { "type": "review", "settings": { "name": "Halina T.", "role": "Babcia", "text": "Kupiłam wnuczce na urodziny i sama się wciągnęłam. Świetny prezent, przesyłka przyszła błyskawicznie." } },
+    { "type": "review", "settings": { "name": "Karolina S.", "role": "Mama 3-latka", "text": "Bałam się, że za trudne dla malucha, ale obsługa jest banalna. Córka uwielbia, a ja mam spokój bez bajek z telefonu." } },
+    { "type": "review", "settings": { "name": "Piotr M.", "role": "Kupił w prezencie", "text": "Szukałem nietypowego prezentu i trafiłem idealnie. Jakość wykonania zaskakująco dobra jak na tę cenę." } },
+    { "type": "review", "settings": { "name": "Ewa D.", "role": "Nauczycielka", "text": "Używam na zajęciach z dziećmi — rozwija logiczne myślenie i świetnie się sprawdza. Trwała i bezpieczna." } }
+  ] }]
+}
+{% endschema %}

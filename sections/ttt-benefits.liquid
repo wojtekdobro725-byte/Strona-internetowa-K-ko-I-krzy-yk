@@ -1,0 +1,45 @@
+{%- comment -%} KORZYŚCI — siatka kart ikona + tekst (min. 6) {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section ttt-bg-alt" id="ttt-benefits">
+  <div class="ttt-wrap">
+    <div class="ttt-center ttt-stack ttt-reveal" style="max-width:42rem;margin-inline:auto">
+      <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="ttt-grid ttt-grid--3" style="margin-top:2.6rem">
+      {%- for block in section.blocks -%}
+        <div class="ttt-card ttt-card--hover ttt-reveal" style="padding:1.7rem" {{ block.shopify_attributes }}>
+          <span class="ttt-ibadge" aria-hidden="true" style="font-size:1.5rem">{{ block.settings.icon }}</span>
+          <h3 class="ttt-h3" style="margin:1rem 0 .4rem">{{ block.settings.title }}</h3>
+          <p class="ttt-body">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Korzyści",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Dlaczego pokochasz tę grę" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Wszystko, czego potrzebuje mądra zabawa" }
+  ],
+  "blocks": [
+    { "type": "benefit", "name": "Korzyść", "settings": [
+      { "type": "text", "id": "icon", "label": "Ikona (emoji)", "default": "🧠" },
+      { "type": "text", "id": "title", "label": "Tytuł", "default": "Rozwija logikę" },
+      { "type": "textarea", "id": "text", "label": "Opis", "default": "Trening myślenia strategicznego i koncentracji w formie zabawy." }
+    ] }
+  ],
+  "max_blocks": 9,
+  "presets": [{ "name": "KiK · Korzyści", "blocks": [
+    { "type": "benefit", "settings": { "icon": "🧠", "title": "Rozwija logikę", "text": "Trening myślenia strategicznego i koncentracji — w formie zabawy, nie nauki." } },
+    { "type": "benefit", "settings": { "icon": "👨‍👧", "title": "Łączy rodzinę", "text": "Wspólna gra twarzą w twarz zamiast samotnego wpatrywania się w ekran." } },
+    { "type": "benefit", "settings": { "icon": "🔋", "title": "Działa wszędzie", "text": "Zasilanie na baterie AA — bez kabli, bez Wi-Fi, gotowe od razu." } },
+    { "type": "benefit", "settings": { "icon": "✈️", "title": "Kieszonkowy rozmiar", "text": "Tylko 9 cm — zmieści się w kieszeni, plecaku i każdej podróży." } },
+    { "type": "benefit", "settings": { "icon": "🛡️", "title": "Bezpieczny i trwały", "text": "Solidna obudowa ABS, atest od 3 lat. Stworzony na lata używania." } },
+    { "type": "benefit", "settings": { "icon": "🎁", "title": "Idealny prezent", "text": "Trafiony prezent na urodziny, święta i Mikołaja — dla każdego wieku." } }
+  ] }]
+}
+{% endschema %}

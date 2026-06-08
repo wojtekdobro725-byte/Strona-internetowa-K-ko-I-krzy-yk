@@ -1,0 +1,35 @@
+{%- comment -%}
+  Uniwersalny przycisk CTA.
+  Parametry (render 'ttt-cta', ... ):
+    button_text  – tekst przycisku (domyślnie "Kup teraz")
+    button_link  – fallback URL, gdy brak produktu (np. szablon page)
+    style        – 'primary' (domyślnie) | 'ghost'
+    block_btn    – true => pełna szerokość
+    scroll       – true => płynne przewijanie do kotwicy (#...)
+    use_form     – true => na szablonie produktu renderuje natywny add-to-cart
+    product      – obiekt produktu (przekaż `product`)
+    form_id      – unikalne id formularza (wymagane gdy wiele CTA z add-to-cart)
+    data_attr    – dodatkowy atrybut HTML (np. 'data-ttt-hero-cta')
+{%- endcomment -%}
+{%- liquid
+  assign _text = button_text | default: 'Kup teraz'
+  assign _style = style | default: 'primary'
+  assign _classes = 'ttt-btn ttt-btn--' | append: _style
+  if block_btn
+    assign _classes = _classes | append: ' ttt-btn--block'
+  endif
+  assign _form_id = form_id | default: 'ttt-form'
+-%}
+{%- capture _arrow -%}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" style="margin-left:.1rem"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{%- endcapture -%}
+{%- if product and product.available and use_form -%}
+  {%- form 'product', product, id: _form_id, class: 'ttt-cta-form' -%}
+    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+    <button type="submit" name="add" class="{{ _classes }}" {{ data_attr }}>
+      <span>{{ _text }}</span>{{ _arrow }}
+    </button>
+  {%- endform -%}
+{%- else -%}
+  <a href="{{ button_link | default: '#' }}" class="{{ _classes }}"{% if scroll %} data-ttt-scroll{% endif %} {{ data_attr }}>
+    <span>{{ _text }}</span>{{ _arrow }}
+  </a>
+{%- endif -%}

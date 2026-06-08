@@ -1,0 +1,49 @@
+{%- comment -%} PREZENT — pozycjonowanie pod segment prezentowy {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section">
+  <div class="ttt-wrap">
+    <div class="ttt-card ttt-reveal" style="padding:clamp(1.8rem,5vw,3.5rem);background:var(--ttt-accent-soft);border-color:transparent">
+      <div class="ttt-split">
+        <div class="ttt-stack">
+          <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+          <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+          <p class="ttt-lead">{{ section.settings.text }}</p>
+          <div data-ttt-hero-cta style="margin-top:.4rem">
+            {% render 'ttt-cta', product: product, use_form: true, form_id: 'ttt-gift-form',
+               button_text: section.settings.cta_text, button_link: section.settings.cta_link,
+               data_attr: 'data-ttt-buy' %}
+          </div>
+        </div>
+        <ul class="ttt-stack-sm" style="list-style:none;padding:0;margin:0">
+          {%- assign reasons = section.settings.reasons | newline_to_br | split: '<br />' -%}
+          {%- for r in reasons -%}
+            {%- assign clean = r | strip -%}
+            {%- if clean != blank -%}
+              <li class="ttt-inline" style="gap:.6rem;align-items:flex-start">
+                <span aria-hidden="true" style="font-size:1.2rem">🎁</span>
+                <span class="ttt-body" style="color:var(--ttt-ink)">{{ clean }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Prezent",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Prezent w sam raz" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Szukasz trafionego prezentu?" },
+    { "type": "textarea", "id": "text", "label": "Opis",
+      "default": "Na urodziny, święta czy od Mikołaja — to prezent, który cieszy każdego, niezależnie od wieku. Oryginalny, rozwijający i w przystępnej cenie." },
+    { "type": "textarea", "id": "reasons", "label": "Powody (każdy w nowej linii)",
+      "default": "Uniwersalny — dla dzieci i dorosłych\nRozwija, a nie tylko zabawia\nGotowy do gry od razu po rozpakowaniu\nW przystępnej cenie — bez kompromisów w jakości" },
+    { "type": "text", "id": "cta_text", "label": "Tekst CTA", "default": "Zamów na prezent" },
+    { "type": "url", "id": "cta_link", "label": "Link CTA (gdy szablon ≠ produkt)" }
+  ],
+  "presets": [{ "name": "KiK · Prezent" }]
+}
+{% endschema %}

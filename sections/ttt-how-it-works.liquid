@@ -1,0 +1,44 @@
+{%- comment -%} JAK DZIAŁA — kroki 1-2-3-4 {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section" id="ttt-how">
+  <div class="ttt-wrap">
+    <div class="ttt-center ttt-stack ttt-reveal" style="max-width:42rem;margin-inline:auto">
+      <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="ttt-grid ttt-grid--4" style="margin-top:2.6rem">
+      {%- for block in section.blocks -%}
+        <div class="ttt-reveal" {{ block.shopify_attributes }}>
+          <div class="ttt-inline" style="gap:.7rem;margin-bottom:.7rem">
+            <span class="ttt-ibadge" style="width:40px;height:40px;border-radius:50%;font-weight:800">{{ forloop.index }}</span>
+            <span class="ttt-h3">{{ block.settings.title }}</span>
+          </div>
+          <p class="ttt-body">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Jak działa",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Prościej się nie da" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Zacznij grać w 4 krokach" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Krok", "settings": [
+      { "type": "text", "id": "title", "label": "Tytuł", "default": "Włóż baterie" },
+      { "type": "textarea", "id": "text", "label": "Opis", "default": "Dwie baterie AA i gotowe — bez ładowania." }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "KiK · Jak działa", "blocks": [
+    { "type": "step", "settings": { "title": "Włóż baterie", "text": "Dwie baterie AA i gotowe — bez ładowania, bez kabli." } },
+    { "type": "step", "settings": { "title": "Wybierz tryb", "text": "Graj z drugą osobą lub zmierz się z elektronicznym przeciwnikiem." } },
+    { "type": "step", "settings": { "title": "Stawiaj znaki", "text": "Intuicyjne przyciski X i O — obsługa łatwa nawet dla 3-latka." } },
+    { "type": "step", "settings": { "title": "Wygrywaj i ucz się", "text": "Trzy w rzędzie = wygrana. Każda partia rozwija strategię." } }
+  ] }]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{%- comment -%} PORÓWNANIE — My vs. inne rozwiązania {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section ttt-bg-alt">
+  <div class="ttt-wrap">
+    <div class="ttt-center ttt-stack ttt-reveal" style="max-width:42rem;margin-inline:auto">
+      <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="ttt-reveal" style="margin-top:2.4rem;overflow-x:auto">
+      <table class="ttt-compare">
+        <thead>
+          <tr>
+            <th scope="col">{{ section.settings.feature_label }}</th>
+            <th scope="col" class="col-us" style="color:var(--ttt-accent-600);font-weight:800">{{ section.settings.us_label }}</th>
+            <th scope="col">{{ section.settings.tablet_label }}</th>
+            <th scope="col">{{ section.settings.paper_label }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row" style="font-weight:600;color:var(--ttt-ink)">{{ block.settings.feature }}</th>
+              <td class="col-us">{% if block.settings.us == blank %}<span class="ttt-yes">✓</span>{% else %}{{ block.settings.us }}{% endif %}</td>
+              <td>{% if block.settings.tablet == blank %}<span class="ttt-no">✕</span>{% else %}{{ block.settings.tablet }}{% endif %}</td>
+              <td>{% if block.settings.paper == blank %}<span class="ttt-no">✕</span>{% else %}{{ block.settings.paper }}{% endif %}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Porównanie",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Zobacz różnicę" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Dlaczego nasza gra wygrywa" },
+    { "type": "text", "id": "feature_label", "label": "Nagłówek kolumny cech", "default": "Cecha" },
+    { "type": "text", "id": "us_label", "label": "Nasza kolumna", "default": "Nasza gra" },
+    { "type": "text", "id": "tablet_label", "label": "Kolumna 2", "default": "Tablet" },
+    { "type": "text", "id": "paper_label", "label": "Kolumna 3", "default": "Kartka i długopis" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Wiersz", "settings": [
+      { "type": "text", "id": "feature", "label": "Cecha", "default": "Rozwija logikę" },
+      { "type": "text", "id": "us", "label": "Nasza (puste = ✓)" },
+      { "type": "text", "id": "tablet", "label": "Tablet (puste = ✕)" },
+      { "type": "text", "id": "paper", "label": "Kartka (puste = ✕)" }
+    ] }
+  ],
+  "presets": [{ "name": "KiK · Porównanie", "blocks": [
+    { "type": "row", "settings": { "feature": "Rozwija logiczne myślenie", "tablet": "✕", "paper": "✓" } },
+    { "type": "row", "settings": { "feature": "Bez uzależniającego ekranu", "tablet": "✕", "paper": "✓" } },
+    { "type": "row", "settings": { "feature": "Kieszonkowy — gra w podróży", "tablet": "✓", "paper": "✕" } },
+    { "type": "row", "settings": { "feature": "Nie gubi się, wielokrotny użytek", "tablet": "✓", "paper": "✕" } },
+    { "type": "row", "settings": { "feature": "Prosta obsługa od 3 lat", "tablet": "✕", "paper": "✕" } },
+    { "type": "row", "settings": { "feature": "Gotowy, oryginalny prezent", "tablet": "✕", "paper": "✕" } }
+  ] }]
+}
+{% endschema %}

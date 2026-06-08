@@ -1,0 +1,63 @@
+{%- comment -%} FAQ — accordion <details> (dostępne, bez JS) + FAQPage schema {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section" id="ttt-faq">
+  <div class="ttt-wrap" style="max-width:780px">
+    <div class="ttt-center ttt-stack ttt-reveal" style="margin-bottom:2rem">
+      <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="ttt-reveal">
+      {%- for block in section.blocks -%}
+        <details class="ttt-faq__item" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="ttt-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    {
+      "@type": "Question",
+      "name": {{ block.settings.question | json }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{% schema %}
+{
+  "name": "KiK · FAQ",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Masz pytania?" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Najczęstsze pytania" }
+  ],
+  "blocks": [
+    { "type": "qa", "name": "Pytanie", "settings": [
+      { "type": "text", "id": "question", "label": "Pytanie" },
+      { "type": "textarea", "id": "answer", "label": "Odpowiedź" }
+    ] }
+  ],
+  "presets": [{ "name": "KiK · FAQ", "blocks": [
+    { "type": "qa", "settings": { "question": "Czy baterie są w zestawie?", "answer": "Nie — gra działa na 2 bateriach AA, które kupujesz osobno. Dzięki temu cena jest niższa, a Ty wybierasz baterie, które już masz w domu." } },
+    { "type": "qa", "settings": { "question": "Od jakiego wieku jest ta gra?", "answer": "Zalecana od 3 lat. Obsługa jest na tyle prosta, że poradzi sobie maluch, a strategia wciągnie też dorosłych." } },
+    { "type": "qa", "settings": { "question": "Czy jest bezpieczna dla dzieci?", "answer": "Tak. Obudowa wykonana z trwałego, bezpiecznego tworzywa ABS, bez ostrych krawędzi. Produkt z atestem wiekowym 3+." } },
+    { "type": "qa", "settings": { "question": "Jak duża jest gra?", "answer": "Około 9 × 9 × 2,8 cm — mieści się w dłoni, kieszeni i każdym plecaku. Idealna w podróż." } },
+    { "type": "qa", "settings": { "question": "Czy można grać samemu?", "answer": "Tak — można grać we dwoje lub zmierzyć się z grą. Świetna zarówno do wspólnej zabawy, jak i samodzielnego treningu logiki." } },
+    { "type": "qa", "settings": { "question": "Czy gra szybko się nudzi?", "answer": "Kółko i krzyżyk to klasyk o nieskończonej liczbie kombinacji. Wciąga zarówno dzieci, jak i dorosłych — partia po partii." } },
+    { "type": "qa", "settings": { "question": "Ile trwa wysyłka?", "answer": "Zamówienia realizujemy w 24h, a paczka dociera zwykle w ciągu kilku dni roboczych. O statusie informujemy mailem." } },
+    { "type": "qa", "settings": { "question": "Czy mogę zwrócić produkt?", "answer": "Oczywiście. Masz 30 dni na zwrot bez podawania przyczyny. Jeśli gra Ci się nie spodoba — oddajesz ją i zwracamy pieniądze." } },
+    { "type": "qa", "settings": { "question": "Czy to dobry prezent?", "answer": "To jeden z naszych bestsellerów prezentowych — uniwersalny dla każdego wieku, oryginalny i rozwijający. Trafiony wybór na urodziny i święta." } },
+    { "type": "qa", "settings": { "question": "Jakie są formy płatności?", "answer": "Obsługujemy bezpieczne płatności online: BLIK, karty oraz szybkie przelewy. Transakcje są w pełni szyfrowane." } },
+    { "type": "qa", "settings": { "question": "Czy obudowa jest trwała?", "answer": "Tak — ABS to wytrzymałe tworzywo odporne na upadki i codzienne używanie przez dzieci. Gra jest stworzona na lata." } },
+    { "type": "qa", "settings": { "question": "Czy potrzebuję aplikacji lub Wi-Fi?", "answer": "Nie. Gra jest w pełni samodzielna — żadnych aplikacji, kont ani internetu. Wkładasz baterie i grasz." } }
+  ] }]
+}
+{% endschema %}

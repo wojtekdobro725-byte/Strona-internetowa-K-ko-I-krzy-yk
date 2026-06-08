@@ -1,0 +1,44 @@
+{%- comment -%} PROBLEM — empatyczne pokazanie bólu klienta {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section ttt-bg-alt">
+  <div class="ttt-wrap">
+    <div class="ttt-center ttt-stack ttt-reveal" style="max-width:46rem;margin-inline:auto">
+      <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+      <p class="ttt-lead" style="margin-inline:auto">{{ section.settings.subheading }}</p>
+    </div>
+    <div class="ttt-grid ttt-grid--3" style="margin-top:2.6rem">
+      {%- for block in section.blocks -%}
+        <div class="ttt-card ttt-reveal" style="padding:1.6rem" {{ block.shopify_attributes }}>
+          <div style="font-size:2rem;margin-bottom:.6rem" aria-hidden="true">{{ block.settings.icon }}</div>
+          <h3 class="ttt-h3" style="margin-bottom:.4rem">{{ block.settings.title }}</h3>
+          <p class="ttt-body">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Problem",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Znasz to uczucie?" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Dziecko znów wpatrzone w telefon?" },
+    { "type": "textarea", "id": "subheading", "label": "Opis",
+      "default": "Ekrany kradną uwagę, a wspólny czas znika. Tradycyjne gry się gubią, nudzą albo robią bałagan. Potrzebujesz czegoś, co naprawdę zaangażuje." }
+  ],
+  "blocks": [
+    { "type": "pain", "name": "Problem", "settings": [
+      { "type": "text", "id": "icon", "label": "Ikona", "default": "📱" },
+      { "type": "text", "id": "title", "label": "Tytuł", "default": "Za dużo ekranu" },
+      { "type": "textarea", "id": "text", "label": "Opis", "default": "Tablet przy każdym posiłku i w każdej podróży — bez rozwoju, bez kontaktu." }
+    ] }
+  ],
+  "presets": [{ "name": "KiK · Problem", "blocks": [
+    { "type": "pain", "settings": { "icon": "📱", "title": "Za dużo ekranu", "text": "Tablet przy każdym posiłku i w podróży — bez rozwoju, bez kontaktu." } },
+    { "type": "pain", "settings": { "icon": "🗑️", "title": "Gry, które się nudzą", "text": "Plastikowe zabawki lądują w szufladzie po jednym dniu." } },
+    { "type": "pain", "settings": { "icon": "😩", "title": "Nuda w podróży", "text": "„Kiedy dojedziemy?” co pięć minut. Brak pomysłu na zajęcie dziecka." } }
+  ] }]
+}
+{% endschema %}

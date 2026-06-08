@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "hero":        { "type": "ttt-hero" },
+    "trust":       { "type": "ttt-trust-bar" },
+    "problem":     { "type": "ttt-problem" },
+    "solution":    { "type": "ttt-solution" },
+    "benefits":    { "type": "ttt-benefits" },
+    "how":         { "type": "ttt-how-it-works" },
+    "comparison":  { "type": "ttt-comparison" },
+    "reviews":     { "type": "ttt-reviews" },
+    "gift":        { "type": "ttt-gift" },
+    "specs":       { "type": "ttt-specs" },
+    "faq":         { "type": "ttt-faq" },
+    "guarantee":   { "type": "ttt-guarantee" },
+    "final":       { "type": "ttt-final-cta" },
+    "sticky":      { "type": "ttt-sticky-cta" }
+  },
+  "order": [
+    "hero", "trust", "problem", "solution", "benefits", "how",
+    "comparison", "reviews", "gift", "specs", "faq", "guarantee",
+    "final", "sticky"
+  ]
+}

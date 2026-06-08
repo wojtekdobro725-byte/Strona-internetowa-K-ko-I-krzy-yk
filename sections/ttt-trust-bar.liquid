@@ -1,0 +1,33 @@
+{%- comment -%} TRUST BAR — pas zaufania pod hero {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-bg-surface2" style="padding-block:1.1rem">
+  <div class="ttt-wrap">
+    <ul class="ttt-inline ttt-reveal" style="justify-content:center;list-style:none;padding:0;margin:0;gap:1.2rem 2rem">
+      {%- for block in section.blocks -%}
+        <li class="ttt-inline" style="gap:.5rem;font-weight:600;color:var(--ttt-ink)" {{ block.shopify_attributes }}>
+          <span aria-hidden="true" style="font-size:1.2rem">{{ block.settings.icon }}</span>
+          <span>{{ block.settings.label }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Pas zaufania",
+  "tag": "section",
+  "blocks": [
+    { "type": "item", "name": "Element", "settings": [
+      { "type": "text", "id": "icon", "label": "Ikona (emoji)", "default": "🚚" },
+      { "type": "text", "id": "label", "label": "Tekst", "default": "Wysyłka w 24h" }
+    ] }
+  ],
+  "presets": [{ "name": "KiK · Pas zaufania", "blocks": [
+    { "type": "item", "settings": { "icon": "🚚", "label": "Wysyłka w 24h" } },
+    { "type": "item", "settings": { "icon": "↩️", "label": "30 dni na zwrot" } },
+    { "type": "item", "settings": { "icon": "🔒", "label": "Bezpieczne płatności" } },
+    { "type": "item", "settings": { "icon": "🇵🇱", "label": "Polska obsługa" } },
+    { "type": "item", "settings": { "icon": "⭐", "label": "4.9/5 od 5000+ klientów" } }
+  ] }]
+}
+{% endschema %}

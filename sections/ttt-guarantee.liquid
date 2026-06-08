@@ -1,0 +1,30 @@
+{%- comment -%} GWARANCJA — redukcja ryzyka zakupu {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section ttt-bg-alt">
+  <div class="ttt-wrap">
+    <div class="ttt-card ttt-reveal ttt-center" style="padding:clamp(2rem,5vw,3.5rem);max-width:760px;margin-inline:auto">
+      <span class="ttt-ibadge" style="width:64px;height:64px;font-size:2rem;margin-inline:auto">{{ section.settings.icon }}</span>
+      <h2 class="ttt-h2" style="margin:1.1rem 0 .6rem">{{ section.settings.heading }}</h2>
+      <p class="ttt-lead" style="margin-inline:auto">{{ section.settings.text }}</p>
+      <ul class="ttt-inline" style="justify-content:center;list-style:none;padding:0;margin-top:1.4rem">
+        {%- assign items = section.settings.badges | split: '|' -%}
+        {%- for i in items -%}<li class="ttt-pill">✓ {{ i | strip }}</li>{%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Gwarancja",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "icon", "label": "Ikona (emoji)", "default": "🛡️" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Kupujesz bez ryzyka" },
+    { "type": "textarea", "id": "text", "label": "Opis",
+      "default": "Jesteśmy pewni, że pokochasz tę grę. Jeśli z jakiegokolwiek powodu nie spełni oczekiwań, masz 30 dni na zwrot i pełen zwrot pieniędzy — bez zbędnych pytań." },
+    { "type": "text", "id": "badges", "label": "Odznaki (oddziel |)",
+      "default": "Gwarancja satysfakcji 30 dni|Pełen zwrot pieniędzy|Bezpieczne płatności|Polska obsługa klienta" }
+  ],
+  "presets": [{ "name": "KiK · Gwarancja" }]
+}
+{% endschema %}

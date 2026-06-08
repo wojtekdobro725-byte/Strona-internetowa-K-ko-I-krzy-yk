@@ -1,0 +1,56 @@
+{%- comment -%}
+  Structured Data (JSON-LD, Product). JSON-LD jest poprawny w <body>, więc
+  renderujemy go w sekcji hero. Korzysta z danych produktu, a gdy go brak
+  (np. szablon page) — z ustawień sekcji (placeholdery).
+  Parametry: product, fallback_name, fallback_price, fallback_desc,
+             rating, review_count, brand_name, fallback_image
+{%- endcomment -%}
+{%- liquid
+  assign _name  = fallback_name | default: 'Elektroniczna gra Kółko i Krzyżyk'
+  assign _desc  = fallback_desc | default: 'Wielofunkcyjna elektroniczna gra logiczna Montessori — przenośna plansza dla dzieci i dorosłych.'
+  assign _brand = brand_name | default: shop.name
+  assign _cur   = cart.currency.iso_code | default: shop.currency
+  assign _rating = rating | default: '4.9'
+  assign _reviews = review_count | default: '512'
+  if product
+    assign _name = product.title
+    assign _desc = product.description | strip_html | truncate: 300
+    assign _price = product.price | divided_by: 100.0
+    if product.available
+      assign _avail = 'https://schema.org/InStock'
+    else
+      assign _avail = 'https://schema.org/OutOfStock'
+    endif
+    assign _url = request.origin | append: product.url
+    assign _img = product.featured_image | image_url: width: 1200
+  else
+    assign _price = fallback_price | default: 39.00
+    assign _avail = 'https://schema.org/InStock'
+    assign _url = request.origin | append: request.path
+    if fallback_image
+      assign _img = fallback_image | image_url: width: 1200
+    endif
+  endif
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ _name | json }},
+  "description": {{ _desc | json }},
+  {% if _img != blank %}"image": [{{ _img | prepend: 'https:' | json }}],{% endif %}
+  "brand": { "@type": "Brand", "name": {{ _brand | json }} },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ _rating | json }},
+    "reviewCount": {{ _reviews | json }}
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": {{ _cur | json }},
+    "price": {{ _price | json }},
+    "availability": {{ _avail | json }},
+    "url": {{ _url | json }}
+  }
+}
+</script>

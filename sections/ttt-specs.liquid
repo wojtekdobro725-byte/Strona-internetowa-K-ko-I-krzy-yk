@@ -1,0 +1,48 @@
+{%- comment -%} SPECYFIKACJA — transparentne dane techniczne (buduje zaufanie) {%- endcomment -%}
+{% render 'ttt-assets' %}
+<section class="ttt ttt-section ttt-bg-alt">
+  <div class="ttt-wrap">
+    <div class="ttt-split">
+      <div class="ttt-stack ttt-reveal">
+        <span class="ttt-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2 class="ttt-h2">{{ section.settings.heading }}</h2>
+        <p class="ttt-lead">{{ section.settings.text }}</p>
+      </div>
+      <div class="ttt-card ttt-reveal ttt-reveal--d1" style="padding:.5rem 1.4rem">
+        <dl style="margin:0">
+          {%- for block in section.blocks -%}
+            <div class="ttt-inline" style="justify-content:space-between;padding:.9rem 0;border-bottom:1px solid var(--ttt-line)" {{ block.shopify_attributes }}>
+              <dt class="ttt-body" style="font-weight:600;color:var(--ttt-ink)">{{ block.settings.label }}</dt>
+              <dd class="ttt-body" style="margin:0;text-align:right">{{ block.settings.value }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "KiK · Specyfikacja",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Pełna transparentność" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Specyfikacja produktu" },
+    { "type": "textarea", "id": "text", "label": "Opis",
+      "default": "Wszystko, co warto wiedzieć przed zakupem — bez ukrytych niespodzianek. Tak, baterie kupujesz osobno, dzięki czemu cena jest niższa." }
+  ],
+  "blocks": [
+    { "type": "spec", "name": "Parametr", "settings": [
+      { "type": "text", "id": "label", "label": "Nazwa", "default": "Materiał" },
+      { "type": "text", "id": "value", "label": "Wartość", "default": "ABS" }
+    ] }
+  ],
+  "presets": [{ "name": "KiK · Specyfikacja", "blocks": [
+    { "type": "spec", "settings": { "label": "Materiał obudowy", "value": "ABS (trwały, bezpieczny)" } },
+    { "type": "spec", "settings": { "label": "Wiek użytkownika", "value": "od 3 lat" } },
+    { "type": "spec", "settings": { "label": "Zasilanie", "value": "2 × bateria AA (brak w zestawie)" } },
+    { "type": "spec", "settings": { "label": "Wymiary", "value": "ok. 9 × 9 × 2,8 cm" } },
+    { "type": "spec", "settings": { "label": "Zawartość zestawu", "value": "Gra + instrukcja obsługi" } }
+  ] }]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{%- comment -%} STICKY CTA — pasek konwersji na mobile (pojawia się po hero) {%- endcomment -%}
+{% render 'ttt-assets' %}
+<div class="ttt ttt-sticky" data-ttt-sticky role="region" aria-label="Szybki zakup">
+  <div class="ttt-sticky__price">
+    {%- if product -%}
+      {%- if product.compare_at_price > product.price -%}
+        <span class="ttt-sticky__was">{{ product.compare_at_price | money }}</span>
+      {%- endif -%}
+      <span class="ttt-sticky__now">{{ product.price | money }}</span>
+    {%- else -%}
+      {%- if section.settings.compare_price != blank -%}
+        <span class="ttt-sticky__was">{{ section.settings.compare_price }}</span>
+      {%- endif -%}
+      <span class="ttt-sticky__now">{{ section.settings.price }}</span>
+    {%- endif -%}
+  </div>
+  {% render 'ttt-cta', product: product, use_form: true, form_id: 'ttt-sticky-form',
+     button_text: section.settings.cta_text, button_link: section.settings.cta_link,
+     data_attr: 'data-ttt-buy' %}
+</div>
+{% schema %}
+{
+  "name": "KiK · Sticky CTA",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Na szablonie produktu cena pobiera się automatycznie. Poniższe pola to fallback dla szablonu strony." },
+    { "type": "text", "id": "price", "label": "Cena (fallback)", "default": "39 zł" },
+    { "type": "text", "id": "compare_price", "label": "Cena przed (fallback, puste = ukryj)", "default": "65 zł" },
+    { "type": "text", "id": "cta_text", "label": "Tekst CTA", "default": "Kup teraz" },
+    { "type": "url", "id": "cta_link", "label": "Link CTA (gdy szablon ≠ produkt)" }
+  ],
+  "presets": [{ "name": "KiK · Sticky CTA" }]
+}
+{% endschema %}
